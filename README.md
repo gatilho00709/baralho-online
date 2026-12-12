@@ -13,7 +13,12 @@ todas as partidas em tempo real com Socket.IO. Nenhum jogador instala nada: bast
 - Reconexão com lugar reservado (tempo configurável, 15 s a 900 s) e sem jogador duplicado.
 - Chat com histórico da sessão, identificação do remetente, silenciar e moderação do anfitrião.
 - Interface responsiva para Windows, Linux, Android, iPhone e tablet.
-- Dois jogos: **Coringa** (estilo uno) e **Vinte e Um** (banca automática).
+- Cinco jogos, todos com regras validadas no servidor:
+  - **Coringa** (estilo uno): baixe carta da mesma cor ou valor. Bloqueio, inverter, +2, coringa e +4.
+  - **Vinte e Um**: peça cartas até 21 sem estourar. A banca compra depois de todos.
+  - **Truco paulista**: 1x1 ou 2x2. Manilha pela vira. Truco, seis, nove e doze. Corre quem não quiser pagar.
+  - **Cacheta**: dois baralhos, 9 cartas, curinga pela vira. Baixe trincas e sequências e bata primeiro. Quem bate faz os outros perderem vida.
+  - **Capote**: aposte quantas vazas vai ganhar e acerte na mosca. Cada erro é uma dose; quatro doses e você capota.
 
 ## Rodar no computador (só para testar ou desenvolver)
 
@@ -40,6 +45,9 @@ O projeto já vem com `Dockerfile`, `render.yaml`, `fly.toml` e `.dockerignore`.
 server/index.js            servidor HTTP + Socket.IO, salas, anfitrião, chat, reconexão
 server/games/coringa.js    regras e validação do Coringa
 server/games/vinteum.js    regras e validação do Vinte e Um
+server/games/truco.js      regras e validação do Truco
+server/games/cacheta.js    regras e validação da Cacheta
+server/games/capote.js     regras e validação do Capote
 public/index.html          telas (início, criar sala, sala)
 public/app.js              cliente: envia ações e desenha o estado que o servidor manda
 public/styles.css          estilo responsivo
