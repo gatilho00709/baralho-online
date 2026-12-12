@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d2b1d">
+  <meta name="description" content="Salão de jogos de baralho online. Crie uma sala, envie o link e jogue com seus amigos no navegador.">
+  <title>Baralho Online — salão de jogos multiplayer</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🂡</text></svg>">
+</head>
+<body>
+  <div id="toasts" aria-live="polite"></div>
+
+  <!-- Tela inicial -->
+  <main id="view-home" class="view">
+    <header class="brand">
+      <h1><span>🂡</span> Baralho Online</h1>
+      <p>Salão de jogos de baralho no navegador. Crie uma sala, envie o link e jogue.</p>
+    </header>
+
+    <section class="panel">
+      <label for="name">Seu nome</label>
+      <input id="name" maxlength="20" placeholder="Como te chamam?" autocomplete="nickname">
+      <div class="home-actions">
+        <button id="btn-create" class="btn primary big">Criar sala</button>
+        <form id="join-form" class="join-row">
+          <input id="code" maxlength="8" placeholder="Código da sala" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button class="btn" type="submit">Entrar</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel rooms">
+      <div class="rooms-head">
+        <h2>Salas públicas</h2>
+        <button id="btn-refresh" class="link" type="button">Atualizar</button>
+      </div>
+      <ul id="room-list" class="room-list"><li class="empty">Nenhuma sala pública agora.</li></ul>
+    </section>
+
+    <footer class="foot">Regras validadas no servidor · cartas ocultas · funciona em celular, tablet e computador</footer>
+  </main>
+
+  <!-- Criar sala -->
+  <main id="view-create" class="view hidden">
+    <section class="panel">
+      <h2>Criar sala</h2>
+      <div class="form-grid">
+        <label>Modalidade
+          <select id="opt-modality"></select>
+        </label>
+        <label>Tipo de sala
+          <select id="opt-private">
+            <option value="false">Pública (aparece na lista)</option>
+            <option value="true">Privada (só por link ou código)</option>
+          </select>
+        </label>
+        <label>Participantes (máximo)
+          <input id="opt-max" type="number" min="2" max="10" value="6">
+        </label>
+        <label>Cartas iniciais
+          <input id="opt-cards" type="number" min="2" max="12" value="7">
+        </label>
+        <label>Tempo por jogada (segundos, 0 = sem limite)
+          <input id="opt-turn" type="number" min="0" max="120" value="30">
+        </label>
+        <label><span id="label-target">Meta de pontos (0 = sem meta)</span>
+          <input id="opt-target" type="number" min="0" max="1000" value="0">
+        </label>
+        <label>Reservar lugar após queda (segundos)
+          <input id="opt-grace" type="number" min="15" max="900" value="120">
+        </label>
+        <label class="check" id="opt-stack-wrap">Permitir emendar +2 e +4
+          <input id="opt-stack" type="checkbox" checked>
+        </label>
+      </div>
+      <p id="modality-help" class="hint"></p>
+      <div class="row-actions">
+        <button id="btn-do-create" class="btn primary">Criar sala</button>
+        <button id="btn-cancel-create" class="btn ghost" type="button">Voltar</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sala -->
+  <main id="view-room" class="view hidden">
+    <header class="room-head">
+      <div class="room-id">
+        <button id="btn-home" class="link" type="button">← Sair</button>
+        <strong>Sala <span id="room-code">—</span></strong>
+        <span id="room-badge" class="badge">aguardando</span>
+      </div>
+      <div class="share">
+        <button id="btn-copy-code" class="btn small" type="button">Copiar código</button>
+        <button id="btn-copy-link" class="btn small" type="button">Copiar link</button>
+        <button id="btn-share" class="btn small" type="button">Compartilhar</button>
+      </div>
+    </header>
+
+    <div id="invite" class="invite hidden"></div>
+
+    <div class="room-grid">
+      <section id="table" class="table-area" aria-live="polite"></section>
+
+      <aside class="sidebar">
+        <section class="panel">
+          <div class="panel-head">
+            <h3>Participantes</h3>
+            <span id="vagas" class="badge"></span>
+          </div>
+          <ul id="player-list" class="player-list"></ul>
+          <div id="host-controls" class="host-controls"></div>
+        </section>
+
+        <section class="panel chat">
+          <h3>Chat</h3>
+          <ul id="chat-log" class="chat-log"></ul>
+          <form id="chat-form" class="chat-form">
+            <input id="chat-input" maxlength="400" placeholder="Escreva uma mensagem" autocomplete="off">
+            <button class="btn small" type="submit">Enviar</button>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div id="color-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Escolher cor">
+    <div class="modal-box">
+      <h3>Escolha a cor</h3>
+      <div class="color-options">
+        <button data-color="vermelho" class="color-btn vermelho">Vermelho</button>
+        <button data-color="azul" class="color-btn azul">Azul</button>
+        <button data-color="verde" class="color-btn verde">Verde</button>
+        <button data-color="amarelo" class="color-btn amarelo">Amarelo</button>
+      </div>
+      <button id="color-cancel" class="btn ghost" type="button">Cancelar</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

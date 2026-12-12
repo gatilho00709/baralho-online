@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: baralho-online
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server/index.js
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+    autoDeploy: true

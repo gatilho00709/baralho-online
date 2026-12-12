@@ -1,0 +1,19 @@
+{
+  "name": "baralho-online",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Salão de jogos de baralho multiplayer online, com salas, convites, chat e servidor autoritativo.",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
